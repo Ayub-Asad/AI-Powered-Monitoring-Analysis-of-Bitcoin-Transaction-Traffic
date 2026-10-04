@@ -1,126 +1,145 @@
-# Bitcoin transaction monitoring and analysis
+# Bitcoin Transaction Intelligence Platform
 
-Smart India Hackathon 2026 - PS 26146.
+Offline-first anomaly detection, graph investigation and temporal analysis for Bitcoin transaction intelligence.
 
-Implemented: CSV/JSON/JSONL ingestion, validation and deduplication, FastAPI health/upload routes, deterministic synthetic Dataset v2, transaction/wallet feature extraction, offline transaction-only Isolation Forest anomaly detection, bounded tuning, validation false-positive analysis, frozen final evaluation, graph investigation and the offline investigation dashboard. Offline Linux packaging is prepared; actual Linux execution remains pending. See [offline installation and release preparation](README_OFFLINE.md).
+**Smart India Hackathon 2026 | PS SIH26146 | Team Covenant**<br>
+**National Technical Research Organisation (NTRO)**<br>
+AI-Powered Monitoring & Analysis of Bitcoin Transaction Traffic<br>
+Theme: Blockchain & Cybersecurity | Category: Software
 
-## SIH Prototype Demo
+## Quick Access
 
-- Live Prototype: [LIVE PROTOTYPE] ? URL to be added after deployment.
-- Demo Video: [DEMO VIDEO] ? URL to be added.
-- Docker Image: [DOCKER IMAGE] ? `ghcr.io/<github-owner>/<repository-name>:sih-2026` (publication pending).
-- Source: [GITHUB REPOSITORY] ? repository URL to be added.
-- [Public demo/container guide](docs/PUBLIC_DEMO.md); [local/offline deployment](README_OFFLINE.md).
+**[Live Working Prototype](https://ai-powered-monitoring-analysis-of.onrender.com/)**
 
-Synthetic demonstration data only. Anomaly scores are investigative indicators,
-not probabilities of crime. Address/network relationships do not prove ownership
-or identity. The hosted evaluation demo complements local/offline operation.
+[Demo Video / YouTube Playlist](https://youtube.com/playlist?list=PLG1WW6qNS-tQ&si=KvQLKKNafkNvmgGa) | [Docker / GHCR Deployment](#reproducible-deployment) | [Technical Documentation](#technical-documentation) | [Source](https://github.com/Ayub-Asad/AI-Powered-Monitoring-Analysis-of-Bitcoin-Transaction-Traffic)
 
-## Start the investigation dashboard
+The public HTTPS demo provides read-only SIH evaluation. The playlist is the submitted video destination; final video availability is not confirmed here.
+
+## Project Overview
+
+The platform turns large volumes of Bitcoin transaction observations into ranked, navigable investigative leads. Investigators can review unusual transactions, connect address-linked activity and examine graph, timeline and network context in one workspace.
+
+**ML ranks -> Graph connects -> Timeline contextualises -> Investigator evaluates.**
+
+## Prototype Scale
+
+| Transactions | Observed Addresses | Directed Graph Relationships | Flagged Investigative Leads |
+|---:|---:|---:|---:|
+| 18,000 | 7,059 | 60,836 | 6,153 |
+
+These are synthetic Bitcoin-like observations. Flags use the frozen tuned seed-42 model and threshold; they do not establish illicit activity.
+
+## Working Prototype
+
+<a href="https://ai-powered-monitoring-analysis-of.onrender.com/"><img src="docs/images/dashboard/01-platform-overview.png" alt="Synthetic prototype showing dataset metrics, ranked leads, an address-linked chronological trace and selected transaction evidence" width="900"></a>
+
+*Platform overview: ranked investigative leads, dataset metrics and graph workspace with a completed chronological trace. Amber transaction nodes are flagged leads. All observations are synthetic.*
+
+## How It Works
+
+`Ingestion -> Validation -> Feature Engineering -> Isolation Forest Scoring -> Address-Transaction Graph -> Investigation API -> Dashboard`
+
+| Stage | Implemented capability |
+|---|---|
+| Dataset | Deterministic synthetic activity with seven controlled anomaly scenarios |
+| Ingestion & validation | CSV/JSON/JSONL parsing, schema checks, deduplication and canonical records |
+| Feature engineering | 10 numerical transaction-level behavioural features |
+| Isolation Forest | Frozen tuned model scores and ranks unusual activity |
+| Graph engine | Address-transaction relationships, bounded 1-3 hop exploration and temporal investigation |
+| Investigation API | Search, ranked alerts, transaction/address details, graph, timeline and tracing |
+| Dashboard | Local HTML/CSS/JavaScript/SVG served by the FastAPI application |
+
+## ML Methodology
+
+Isolation Forest is the unsupervised baseline/tuned detector. Evaluation labels are excluded from its 10 numerical transaction inputs. Preprocessing is fitted on training data only; validation selects settings and thresholds; final evaluation uses a separate corpus after freezing. The investigation prototype uses the frozen model and threshold. Higher scores indicate greater unusualness and investigative priority, **not probability of crime**.
+
+On the frozen synthetic final benchmark, mean top-1% precision improved from **27.59% to 30.19%**, with **2.01% recall** for the tuned model. Mean F1 is **0.2967**, below the heuristic's **0.3347**. Tuned seed-42 rapid-layering/peeling recall remains **11.11%/19.75%**. See [methodology](docs/ml_anomaly_detection.md) and [complete results](docs/ml_tuning_results.md).
+
+## Graph, Temporal & Network Investigation
+
+The bipartite graph contains **18,000 transaction nodes + 7,059 observed address nodes = 25,059 nodes**, with 60,836 directed relationships. Transaction/address lookup, a ranked queue, 1-3 hop neighbourhood exploration, graph expansion, selected-entity evidence, chronological activity and temporal path tracing support investigation. Search limits and truncation are visible; chronological paths require strictly increasing transaction times.
+
+Source/destination IPs and ports, country, ASN and organisation appear as separate network observations. They are **not blockchain-native fields or current Isolation Forest inputs**, and do not establish identity or ownership. Address-linked paths do not prove exact UTXO spends. Try the [guided walkthrough](docs/demo_walkthrough.md); its demonstration sequence is evaluation-selected, not a model discovery.
+
+## Technology Stack
+
+| Area | Technology |
+|---|---|
+| Backend / API | Python 3.13, FastAPI, Uvicorn |
+| Data / ML | pandas, NumPy, scikit-learn, Isolation Forest, joblib |
+| Graph | Custom Python graph engine |
+| Frontend | HTML, CSS, JavaScript, SVG |
+| Deployment | Docker, GHCR, public HTTPS demo, offline-capable runtime |
+| Testing / integrity | pytest, SHA-256 verification |
+
+## Reproducible Deployment
+
+The [Render prototype](https://ai-powered-monitoring-analysis-of.onrender.com/) is the one-click evaluation deployment. Core inference, graph investigation and the dashboard can run locally without external runtime services.
+
+One Linux/amd64 image also runs through Docker Desktop on supported Windows systems. Download the image with:
+
+```bash
+docker pull ghcr.io/ayub-asad/ai-powered-monitoring-analysis-of-bitcoin-transaction-traffic:sih-2026
+```
+
+Pulling downloads the image; it does not start the application. See [Docker run instructions](docs/PUBLIC_DEMO.md) for read-only operation with `PUBLIC_DEMO=true`.
+
+For the prepared Windows environment, run from the repository root:
 
 ```powershell
 .\venv\Scripts\python.exe -B scripts/build_dashboard.py
 .\venv\Scripts\python.exe -B -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
 
-Open http://127.0.0.1:8000. One local Python process serves the API and all frontend assets. The first investigation request loads the existing development data and frozen tuned-42 artifact; allow time for inference and graph construction. No dataset generation or model training is required. See [dashboard architecture, endpoints and verification](docs/dashboard.md) and the [deterministic demo walkthrough](docs/demo_walkthrough.md).
+Open **http://127.0.0.1:8000** locally and allow initialization time. A source checkout requires the trusted model and pinned environment; exact CPython **3.13.14** is required for the frozen artifact. See [developer setup](docs/development_guide.md) and [offline packaging](README_OFFLINE.md). Clean-machine, network-disabled Linux installation remains pending.
 
-Dashboard verification: **255 tests + 75 subtests passed** in **221.67s**, zero failures/skips; focused API checks **33 passed** in **25.14s**. The production static build and real Edge browser smoke passed; all 248 protected-file hashes remain unchanged. One known Starlette/httpx deprecation warning remains. Windows was tested. Current release verification: 265 tests + 75 subtests passed in 176.96s; 10 focused release tests passed in 6.95s. Linux packaging is prepared; Linux execution and wheel availability remain pending.
+## Testing & Verification
 
-## Repository
+Backend regression on **2026-10-04: 277 tests + 75 subtests passed in 95.26s**, zero failures/skips and one known Starlette/httpx warning. Focused release, public-mode, API, graph and model checks: **84 passed in 98.13s**. All **253 protected files** were unchanged and **65 release files/checksums** verified.
 
-- `backend/app/ingestion/`: readers, canonical schema, validation, reports, CLI.
-- `backend/app/main.py`, `service.py`: existing FastAPI and upload handling.
-- `backend/app/investigation.py`: read-only investigation API and lazy frozen-score graph loading.
-- `frontend/src/`: local static workspace, SVG graph renderer and interaction state.
-- `scripts/build_dashboard.py`, `scripts/smoke_dashboard.py`: production asset build and HTTP/browser verification.
-- `backend/app/money.py`: exact satoshi conversion.
-- `backend/app/features/`: behavioural tables, separate investigative context, explicit ML selections and CLI.
-- `backend/app/ml/`: strict preprocessing, Isolation Forest, calibration, heuristic, evaluation, artifact loading and offline CLI.
-- `backend/app/graph/`: deterministic bipartite address/transaction graph, bounded investigation, chronological paths, timelines, score/context integration and dashboard JSON.
-- `configs/ml_baseline.json`, `scripts/prepare_ml_datasets.py`: fixed experiment settings and independent corpora.
-- `reports/ml/`: compact reproducibility manifests and evaluation summaries; large ML data/models are Git-ignored.
-- `scripts/btc_synthetic_dataset_generator.py`: generation CLI and retained legacy v1 generator.
-- `scripts/dataset_v2.py`: deterministic v2 actors and complete anomaly scenarios.
-- `scripts/validate_pipeline.py`: generation, full validation, feature exports, quality diagnostics and API checks.
-- `data/btc_synthetic_dataset.csv`: preserved v1 dataset (8,726 records).
-- `data/v2/`: development (18,000) and regression (1,000) CSV/JSONL datasets, ground-truth sidecars, manifests, features and reports.
-- `backend/tests/`: ingestion, API, generator, monetary and feature tests.
+[Recorded deployment verification](docs/deployment_verification.md) documents prior Docker build, health/restart and Windows checks. It is separate from the regression run and does not claim a new Docker execution during this documentation pass.
 
-Read [Dataset v2](docs/dataset_v2.md), [feature definitions](docs/features.md), [measured milestone results](docs/milestone_validation.md), and the [ML experiment guide](docs/ml_anomaly_detection.md).
+## Scope & Limitations
 
-The Isolation Forest ML milestone is complete. The frozen synthetic [ML results](docs/ml_results.md) for seed 42 are precision 18.79%, recall 55.22%, F1 0.2804 and false-positive rate 42.12%. The heuristic baseline performed better (F1 0.3291). Rapid-layering recall (19.63%) and peeling recall (27.65%) remain weak. All three fixed seeds, category recall and 1%/5%/10% alert-budget precision are reported without test-based tuning. These findings make no real-world deployment accuracy claim.
+- Evaluation data are synthetic; results are not real-world law-enforcement accuracy.
+- Unsupervised anomaly detection produces false positives and is weaker on sequential layering/peeling patterns.
+- Scores are investigative indicators, not proof of illicit activity. Graph/network context does not establish ownership or identity.
+- Graph searches are bounded; legacy allocations can be unknown. Clean-machine offline Linux installation remains unverified.
 
-The final read-only audit passed 160 tests plus 75 subtests in 52.90s, with zero failures/skips and the known Starlette/httpx warning, preserving all 105 prior tests. Full corpus regeneration and experiment model retraining were not rerun during that audit; saved predictions and reported evaluation metrics were independently verified. Regression tests exercised isolated temporary fixtures. The earlier implementation-validation run took 63.16s.
+## Repository Structure
 
-## Environment and commands
+`backend/` API, ML, graph and tests | `frontend/` dashboard | `data/` preserved synthetic datasets | `configs/` experiments | `deploy/` and `.github/` container/workflow | `scripts/` reproduction and packaging | `docs/` technical guides | `reports/` evaluation and verification evidence.
 
-Commands below are PowerShell commands from the repository root. The existing `venv` is used. Runtime dependencies are in `backend/requirements.txt`; test/reporting dependencies are in `backend/requirements-dev.txt`. The ML milestone added scikit-learn, joblib and matplotlib, with a tested environment snapshot in `backend/requirements-ml-lock.txt`. Python 3.13.14 was used for validation. For a fresh environment, create a virtual environment and install the dev requirements, or the pinned lock file for exact ML reproduction.
+## Technical Documentation
 
-```powershell
-Set-Location -LiteralPath 'C:\Users\Ayub Asad\Desktop\sih project'
-$env:PYTHONDONTWRITEBYTECODE = '1'
+SIH submission documents, in implementation order:
 
-# Complete reproduction: both datasets, features, manifests, quality and API checks
-.\venv\Scripts\python.exe -B scripts\validate_pipeline.py
+1. [Synthetic Dataset Generation](https://docs.google.com/document/d/1xVy0xw3PYnGWiYDobX9PCyhFyl2WDHbYmqOWZlJP3Ks/edit?tab=t.0)
+2. [Data Ingestion & Validation](https://docs.google.com/document/d/1yOLR_O7_oPTHIuncwyXtcolWVRtakQistkTUIzsdLcA/edit?tab=t.0)
+3. [Feature Engineering](https://docs.google.com/document/d/1lnWg9UJ18-u7o35Gu_5vSqh9rkWwlZyFAf6SvrqPEsc/edit?tab=t.0)
+4. [Isolation Forest & First ML Baseline](https://docs.google.com/document/d/149S5eh7necL8iTdYfQqVAzUo2xz-UcJh_6l4eIEyVUU/edit?tab=t.0)
+5. [Hyperparameter Tuning & False-Positive Analysis](https://docs.google.com/document/d/1SbwkI2e5ICYxZlcax15N1gAkp6dSrz5TDzS3Fa3IKB0/edit?tab=t.0)
+6. [Graph-Based Bitcoin Investigation](https://docs.google.com/document/d/1oQaq_3ByD-PdTv4db3a4hGLve8St92zdxlSmncVXU40/edit?tab=t.0)
+7. [Investigation API & Interactive Dashboard](https://docs.google.com/document/d/1moewjHnOCjFoaJFfESw-npGiSmwmiDhudSkdeubYCzk/edit?tab=t.0)
+8. [Offline Architecture, Linux Packaging & Deployment](https://docs.google.com/document/d/1ecsRC1dWqjGanUjZEDbyfvyIfFzmWAubQVITQZ3eHxY/edit?tab=t.0)
+9. [Complete System Architecture, Testing & Final Prototype](https://docs.google.com/document/d/1p98Bje0TAScZ06VSBPnBj-VVkCjCMnEhI-oCJcuXC0s/edit?tab=t.0)
 
-# Full test suite
-Push-Location backend
-..\venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider
-Pop-Location
-```
+Repository guides: [Dataset](docs/dataset_v2.md) | [Features](docs/features.md) | [Graph semantics](docs/graph_investigation.md) | [Dashboard/API](docs/dashboard.md) | [Development](docs/development_guide.md).
 
-Individual steps:
+## Research & Technical References
 
-```powershell
-# Dataset generation only (default seed 42; default counts 15,300 + 2,700)
-.\venv\Scripts\python.exe -B scripts\btc_synthetic_dataset_generator.py --schema-version 2 --seed 42 --both --out data/v2/development.csv
-.\venv\Scripts\python.exe -B scripts\btc_synthetic_dataset_generator.py --schema-version 2 --seed 42 --n-normal 850 --n-anomalous 150 --both --out data/v2/regression.csv
+These sources informed methodology and research direction; they do not validate this project's synthetic benchmark results.
 
-# Reproduce v1 separately, without overwriting the preserved file
-.\venv\Scripts\python.exe -B scripts\btc_synthetic_dataset_generator.py --schema-version 1 --seed 42 --n-normal 8000 --n-anomalous 800 --out data/regenerated_v1.csv
+- [Bitcoin Whitepaper](https://bitcoin.org/bitcoin.pdf)
+- [Isolation-Based Anomaly Detection](https://dl.acm.org/doi/pdf/10.1145/2896384)
+- [Weber et al. - Anti-Money Laundering in Bitcoin / Elliptic](https://arxiv.org/pdf/1908.02591)
+- [FATF - Virtual Assets Red Flag Indicators](https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Virtual-Assets-Red-Flag-Indicators.pdf)
+- [BlockSci - USENIX Security](https://www.usenix.org/system/files/sec20-kalodner.pdf)
 
-Push-Location backend
-..\venv\Scripts\python.exe -B -m app.ingestion ../data/v2/development.csv --json
-..\venv\Scripts\python.exe -B -m app.features ../data/v2/development.csv --out-dir ../data/v2 --burst-window-seconds 60
-# Optional local API server; stop with Ctrl+C
-..\venv\Scripts\python.exe -B -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-Pop-Location
-```
+## Future Work
 
-`validate_pipeline.py --dataset-only` omits feature exports but still checks generated data and API uploads. The report's timings are measured and will vary by machine/load. Generation uses fresh seed-initialized instances; deterministic files are expected with the same implementation and runtime. Validation reports include variable timings and are not byte-identical.
+Authorised blockchain/node data integration; graph-derived ML features and dedicated sequential-pattern detection; entity clustering with explicit confidence/provenance; persistent case management and reporting/export improvements.
 
-## Programmatic interface
+## Team Covenant
 
-Run from `backend/`:
-
-```python
-from app.ingestion import ingest_file
-from app.features import extract_features, ml_ready_frame
-
-result = ingest_file('../data/v2/development.csv')
-tables = extract_features(result.transactions)
-transaction_matrix = ml_ready_frame(tables.transaction_features, 'transaction')
-wallet_matrix = ml_ready_frame(tables.wallet_features, 'wallet')
-# result.ground_truth stays separate for later evaluation.
-```
-
-API response shape and status handling remain unchanged: `GET /health`; multipart `POST /ingest` with optional `?format=csv|json|jsonl`; HTTP 200 for at least one valid row, 413 for oversized upload, 415 unsupported format, 422 unusable data. Upload responses are ingestion reports, not feature tables. XML remains a reader extension target.
-
-## Limits and next milestone
-
-These are synthetic, internally consistent records, not a UTXO ledger, validated blockchain transactions or representative Bitcoin traffic. Amounts include change. Network links are observations, not ownership. Legacy exact flows are unavailable. Whole-window wallet aggregates are not causal online features. Port/geo scenarios may not be detectable from the default behavioural features alone. Address validation is structural, not checksum validation; coinbase and addressless outputs remain unsupported.
-
-The ML baseline uses 10 numerical transaction features, independent training/validation/test corpora with seeds 101/202/303, and model seeds 42/43/44. Training is normal-only by generation, preprocessing is fitted only on training data, and threshold calibration uses validation labels only. Test labels are opened only after all artifacts and thresholds are frozen. See the [ML guide](docs/ml_anomaly_detection.md) for installation, generation, training, evaluation, scoring and regeneration of ignored artifacts. Synthetic anomaly scores are not evidence of criminal activity or calibrated real-world probabilities.
-
-Graph investigation and its dashboard are implemented: see [the graph contract](docs/graph_investigation.md) and [dashboard guide](docs/dashboard.md). They preserve multi-input/output structure without claiming direct sender/recipient attribution or verified UTXO spends. Next step: disconnected Linux rehearsal using [the release checklist](docs/release_checklist.md). Preserve the frozen ML baseline and distinguish address relationships from verified ownership.
-
-## Hyperparameter tuning and false-positive analysis
-
-The bounded 12-configuration search fitted seeds 42/43/44 (36 fits) and selected 200 trees, 1,024 samples, max_features 0.8, no bootstrap. See [the protocol and reproduction commands](docs/ml_tuning.md), [validation false-positive findings](docs/ml_false_positive_analysis.md), and [all measured results](docs/ml_tuning_results.md).
-
-The approved fresh final corpus uses seed 405: April 2025, 15,300 normal and 2,700 injected anomalous transactions. Seed 404 was replaced because early regression fixtures used it; the original model freeze stayed unchanged. All 21 reference populations passed identity audits before scoring. Required chronological periods do not overlap; independent April fixture windows are explicitly disclosed.
-
-On the same final population, mean top-1% precision rose from 27.59% (original IF) to 30.19% (tuned IF), with recall only 1.84% versus 2.01%. Mean F1 improved from 0.2871 to 0.2967 and FPR fell from 39.00% to 34.63%, but mean threshold recall declined from 53.80% to 51.62%. The heuristic retains higher F1 (0.3347). Tuned seed-42 rapid-layering/peeling recall is only 11.11%/19.75%. This is a modest synthetic ranking improvement, not deployment accuracy or evidence of criminality.
-
-Historical tuning checks: 199 tests plus 75 subtests passed in 195.75s, zero failures/skips, one known Starlette/httpx warning; pip check passes. All 58 protected baseline/data files and 130 frozen tuning files were unchanged. Final evaluation ran once in 20.63s; no production refitting, retuning, recalibration or ensemble was performed. Existing ingestion/API/feature contracts remain unchanged. Current graph verification is recorded in `reports/graph/`.
+**Mirza Alkash Baig - Team Leader** | Ayub Asad | Ayan Khan | Aqsa Tanzim | Intakhab Nasir | Vakas Ariz

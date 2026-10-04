@@ -59,3 +59,10 @@ node_modules/
 /artifacts/release/
 
 /.container-model/
+
+# Additional local test environments and editor recovery files
+.tox/
+.nox/
+.hypothesis/
+*.code-workspace
+*.sublime-workspace

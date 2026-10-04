@@ -1,0 +1,51 @@
+{
+  "provenance": "Historical local container and Windows execution evidence, summarized on 2026-09-30. Source hashes identify retained local records; this is not a new Docker execution.",
+  "source_sha256": {
+    "docker-verification-final.json": "3cb11c6ea49601ac2ede382b3bfc7c77dd6f16a05792c4e214c5225b5bed2f11",
+    "docker-build-final.log": "0bf83fd9a7c3aab87a342403a191df0c6c4a01781307f3b8e34283f5d8189263",
+    "container-full-tests.log": "d802349bb9251a08a29363ece739bc6e37d302381e3195f3ca97d8d2bd67c6eb",
+    "integrity-final.json": "ebd870ed66f9d0b1271d262742f6d3f876ec66a15003021c9e3644c7985c8bfe",
+    "windows-smoke.json": "e503f91447df5b55f88a7613b0838de5bcd29f2ac31e72299ceb0f6214285612",
+    "windows-ingestion-final.json": "db03f7a112a80438b3e1027b67ae20c1ceb4f6f94bb38a9a4b775b169d5094fd"
+  },
+  "docker": {
+    "status": "PASS",
+    "image_id": "sha256:f500e001572817367b3c4299d1d3a6c9fe632bce0d84c98be9ee953a5037f5b4",
+    "image_size_bytes": 678346451,
+    "startup_until_healthy_seconds": 37.03,
+    "restart_until_healthy_seconds": 27.314,
+    "health": "healthy",
+    "same_image_after_restart": true,
+    "model_verification": "Verified frozen tuned-42 model, manifest and threshold"
+  },
+  "smoke": {
+    "status": "PASS",
+    "public_demo": true,
+    "demo_score": 0.7243040418085064,
+    "threshold": 0.4977731392929165,
+    "trace_transactions": 30
+  },
+  "historical_regression": {
+    "passed": 277,
+    "subtests_passed": 75,
+    "failures": 0,
+    "skips": 0,
+    "warnings": 1,
+    "seconds": 548.69
+  },
+  "historical_integrity": {
+    "protected_files": 253,
+    "changed": [],
+    "score_equal": true,
+    "threshold_equal": true,
+    "counts_equal": true
+  },
+  "windows": {
+    "smoke_status": "PASS",
+    "ingestion_http_status": 200
+  },
+  "clean_machine_offline_linux": "PENDING",
+  "ghcr_publication": "NOT VERIFIED",
+  "public_https_url": "NOT VERIFIED",
+  "scope": "Public URL and GHCR status fields describe what these historical execution records verify, not the availability of later team-supplied deployment destinations."
+}

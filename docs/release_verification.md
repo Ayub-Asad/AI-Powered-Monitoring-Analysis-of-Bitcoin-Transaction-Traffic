@@ -1,6 +1,9 @@
 # Release verification - 2026-09-29
 
-**WARNING: Linux packaging prepared; execution verification pending.**
+**Historical offline-packaging verification, recorded 2026-09-29.**
+
+Clean-machine offline Linux installation remains pending. Later Docker container
+verification is documented separately in [deployment verification](deployment_verification.md).
 
 Final regression: 265 tests + 75 subtests passed, zero failures/skips, one known
 Starlette/httpx warning, 176.96s. Focused release suite: 10 passed, 6.95s.
@@ -32,7 +35,7 @@ varying concurrent load, not performance benchmarks.
   history was preserved. No case mismatch was found in required runtime filenames.
 - Runtime URL search found only the W3C SVG namespace, which performs no fetch.
   Frontend API fetches use local relative paths. API documentation redirects to
-  local OpenAPI JSON. README/PROJECT_CONTEXT/docs URL matches were localhost command
+  local OpenAPI JSON. Documentation URL matches were localhost command
   examples, separately from runtime code. No CDN, remote font/API/analytics/GeoIP
   runtime dependency was found.
 - CPython 3.13.14 and exact scientific versions are required by the existing trusted
@@ -81,11 +84,9 @@ offline prototype is target Linux wheel/install/runtime/rehearsal evidence.
 
 ## Exact files intended for Git
 
-New/modified source, docs and compact evidence only; no staging or commit performed.
+Historical source, documentation and compact evidence inventory:
 
 - `.gitignore`
-- `AGENTS.md`
-- `PROJECT_CONTEXT.md`
 - `README.md`
 - `scripts/build_dashboard.py`
 - `scripts/smoke_dashboard.py`

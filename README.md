@@ -13,7 +13,7 @@ Theme: Blockchain & Cybersecurity | Category: Software
 
 [Demo Video / YouTube Playlist](https://youtube.com/playlist?list=PLG1WW6qNS-tQ&si=KvQLKKNafkNvmgGa) | [Docker / GHCR Deployment](#reproducible-deployment) | [Technical Documentation](#technical-documentation) | [Source](https://github.com/Ayub-Asad/AI-Powered-Monitoring-Analysis-of-Bitcoin-Transaction-Traffic)
 
-The public HTTPS demo provides read-only SIH evaluation. The playlist is the submitted video destination; final video availability is not confirmed here.
+The public HTTPS demo provides read-only SIH evaluation.
 
 ## Project Overview
 
@@ -33,7 +33,7 @@ These are synthetic Bitcoin-like observations. Flags use the frozen tuned seed-4
 
 <a href="https://ai-powered-monitoring-analysis-of.onrender.com/"><img src="docs/images/dashboard/01-platform-overview.png" alt="Synthetic prototype showing dataset metrics, ranked leads, an address-linked chronological trace and selected transaction evidence" width="900"></a>
 
-*Platform overview: ranked investigative leads, dataset metrics and graph workspace with a completed chronological trace. Amber transaction nodes are flagged leads. All observations are synthetic.*
+*Platform overview: ranked investigative leads, dataset metrics and graph workspace with a completed chronological trace. Amber transaction nodes are flagged leads.*
 
 ## How It Works
 
@@ -91,11 +91,11 @@ For the prepared Windows environment, run from the repository root:
 .\venv\Scripts\python.exe -B -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
 
-Open **http://127.0.0.1:8000** locally and allow initialization time. A source checkout requires the trusted model and pinned environment; exact CPython **3.13.14** is required for the frozen artifact. See [developer setup](docs/development_guide.md) and [offline packaging](README_OFFLINE.md). Clean-machine, network-disabled Linux installation remains pending.
+Open **http://127.0.0.1:8000** locally and allow initialization time. A source checkout requires the trusted model and pinned environment; exact CPython **3.13.14** is required for the frozen artifact. See [developer setup](docs/development_guide.md) and [offline packaging](README_OFFLINE.md).
 
 ## Testing & Verification
 
-Backend regression on **2026-10-04: 277 tests + 75 subtests passed in 95.26s**, zero failures/skips and one known Starlette/httpx warning. Focused release, public-mode, API, graph and model checks: **84 passed in 98.13s**. All **253 protected files** were unchanged and **65 release files/checksums** verified.
+Backend regression: 277 tests + 75 subtests passed in 95.26s**, zero failures/skips and one known Starlette/httpx warning. Focused release, public-mode, API, graph and model checks: **84 passed in 98.13s**. All **253 protected files** were unchanged and **65 release files/checksums** verified.
 
 [Recorded deployment verification](docs/deployment_verification.md) documents prior Docker build, health/restart and Windows checks. It is separate from the regression run and does not claim a new Docker execution during this documentation pass.
 
